@@ -375,3 +375,6 @@ p.outlets { display: block; margin: 28px 0 0; font-size: 0.95rem; }
   .hero-grid, .about-grid { grid-template-columns: 1fr; }
   .hero .portrait { order: -1; max-width: 260px; }
 }
+
+/* About without the quote */
+.about-grid { align-items: start; }
