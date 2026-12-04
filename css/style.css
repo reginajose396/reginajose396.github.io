@@ -330,3 +330,48 @@ section { padding: clamp(64px, 8vw, 110px) 0; }
   border: 3px solid var(--terracotta); border-radius: 22px;
 }
 @media (max-width: 900px) { .portrait { max-width: 340px; } }
+
+/* ---- Pared-down layout (v2) ---- */
+.hero { padding: clamp(48px, 7vw, 96px) 0; }
+.hero-grid { grid-template-columns: 1.2fr 1fr; gap: clamp(40px, 6vw, 88px); }
+.hero h1 { font-size: clamp(2.8rem, 6.5vw, 5rem); margin-bottom: 20px; }
+.hero .lede { max-width: 34ch; }
+.hero .portrait { justify-self: end; width: 100%; margin: 0; }
+@media (max-width: 900px) { .hero .portrait { justify-self: start; max-width: 320px; } }
+
+.section-head { align-items: baseline; margin-bottom: 32px; }
+.section-head h2 { margin: 0; }
+
+.card .body { gap: 4px; padding: 18px 20px 22px; }
+.card p { font-size: 0.92rem; }
+
+.study { padding: 20px; }
+.study .art { aspect-ratio: 3 / 2; }
+
+a.case { text-decoration: none; color: var(--cream); transition: background .2s, border-color .2s; }
+a.case:hover { background: rgba(255,255,255,.07); border-color: var(--terracotta); color: var(--cream); }
+.case p { color: #d7cbd2; margin-bottom: 18px; }
+.case .more { margin-top: auto; font-weight: 700; color: #f0b9a6; }
+
+a.clip { text-decoration: none; color: var(--plum); transition: transform .2s, box-shadow .2s; }
+a.clip:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -24px rgba(45,32,46,.5); color: var(--plum); }
+.clip p { margin: 0; }
+p.outlets { display: block; margin: 28px 0 0; font-size: 0.95rem; }
+
+.exp-grid { align-items: start; }
+.exp-grid h2 { margin-bottom: 32px; }
+.timeline > li { padding-bottom: 28px; }
+.timeline h3 { font-size: 1.08rem; }
+.timeline p { margin: 2px 0 0; color: var(--muted); }
+.aside-box h3 { margin-top: 0; }
+.aside-box h3 + ul, .aside-box h3 + p { margin-bottom: 22px; }
+.aside-box p { font-size: 0.95rem; }
+
+.about-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+.about-text p { font-size: 1.08rem; }
+
+.contact h2 { margin-bottom: 28px; }
+@media (max-width: 900px) {
+  .hero-grid, .about-grid { grid-template-columns: 1fr; }
+  .hero .portrait { order: -1; max-width: 260px; }
+}
