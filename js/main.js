@@ -41,3 +41,17 @@ if (galleryImages.length) {
 
 // Footer year
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+// Visitors who arrive through the professional page stay on that version
+let rjHome = null;
+try { rjHome = sessionStorage.getItem('rjHome'); } catch (e) {}
+if (rjHome) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/(^|\/)index\.html/.test(h)) a.setAttribute('href', h.replace('index.html', rjHome));
+    if (h === 'press-work.html') {
+      a.setAttribute('href', 'portiko.html');
+      const s = a.querySelector('strong'); if (s) s.textContent = 'Portiko Technologies';
+    }
+  });
+}
